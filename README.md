@@ -1,39 +1,85 @@
 # Baozi Store — API REST
-Projeto acadêmico para a disciplina Desenvolvimento Web Back-End.
 
-## Tecnologias
-Java 21, Spring Boot 3.5.7, Spring Web, Spring Data JPA, H2, Maven e Postman.
+Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento Web Back-End.
 
-## Execução
-Abra esta pasta no IntelliJ IDEA, aguarde o Maven baixar as dependências e execute `BaoziStoreApplication.java`. A API ficará disponível em `http://localhost:8080`.
+## Tecnologias utilizadas
 
-O H2 utilizado é em memória; os dados são apagados quando a aplicação é encerrada.
+- Java 21
+- Spring Boot 3.5.7
+- Spring Web
+- Spring Data JPA
+- Banco de dados H2
+- Maven
+- Postman
+
+## Como executar o projeto
+
+1. Abra o projeto no IntelliJ IDEA.
+2. Aguarde o Maven baixar as dependências.
+3. Localize e execute a classe `BaoziStoreApplication.java`.
+4. A API estará disponível em:
+
+`http://localhost:8080`
+
+**Observação:** O banco H2 é utilizado em memória. Portanto, os dados são apagados quando a aplicação é encerrada.
 
 ## Console H2
-URL: `http://localhost:8080/h2-console`
-JDBC URL: `jdbc:h2:mem:baozidb`
-Usuário: `sa`
-Senha: (vazia)
 
-## Endpoints
-Para cada recurso existem:
-- POST `/clientes`, `/produtos`, `/pedidos`
-- GET `/clientes`, `/produtos`, `/pedidos`
-- GET `/{id}` em cada recurso
-- DELETE `/{id}` em cada recurso
+- URL: `http://localhost:8080/h2-console`
+- JDBC URL: `jdbc:h2:mem:baozidb`
+- Usuário: `sa`
+- Senha: deixar em branco.
 
-## JSON de exemplo
-Cliente:
+## Endpoints disponíveis
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/clientes` | Cadastrar cliente |
+| GET | `/clientes` | Listar clientes |
+| GET | `/clientes/{id}` | Buscar cliente por ID |
+| DELETE | `/clientes/{id}` | Excluir cliente |
+| POST | `/produtos` | Cadastrar produto |
+| GET | `/produtos` | Listar produtos |
+| GET | `/produtos/{id}` | Buscar produto por ID |
+| DELETE | `/produtos/{id}` | Excluir produto |
+| POST | `/pedidos` | Cadastrar pedido |
+| GET | `/pedidos` | Listar pedidos |
+| GET | `/pedidos/{id}` | Buscar pedido por ID |
+| DELETE | `/pedidos/{id}` | Excluir pedido |
+
+## Exemplos de requisições JSON
+
+**Cliente**
+
 ```json
-{"nome":"JUSTINO GUILHERME DE NOVAIS SANTOS5271625","clienteDesde":"2026-11-30"}
-```
-Produto:
-```json
-{"nome":"Pão Chinês Tradicional","preco":8.50,"estoque":true}
-```
-Pedido (use os IDs retornados pelos cadastros):
-```json
-{"clienteId":1,"produtoId":1,"quantidade":3}
+{
+  "nome": "Cliente Exemplo",
+  "clienteDesde": "2026-11-30"
+}
 ```
 
-O serviço de pedidos verifica se o cliente e o produto existem antes de registrar a compra.
+**Produto**
+
+```json
+{
+  "nome": "Pão Chinês Tradicional",
+  "preco": 8.50,
+  "estoque": true
+}
+```
+
+**Pedido**
+
+Utilize os IDs retornados pelos cadastros de clientes e produtos.
+
+```json
+{
+  "clienteId": 1,
+  "produtoId": 1,
+  "quantidade": 3
+}
+```
+
+## Regras de negócio
+
+O serviço de pedidos verifica se o cliente e o produto informados existem antes de registrar a compra.
